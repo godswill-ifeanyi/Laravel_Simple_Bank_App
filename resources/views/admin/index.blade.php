@@ -47,9 +47,9 @@
         </form>
       </a>
     </nav>
-    
+
     <div class="sidebar-footer">
-      <small>© <span id="year"></span> Horizon Bank USA</small>
+      <small>© <span id="year"></span> Kairos State Bank USA</small>
     </div>
   </aside>
 
@@ -70,17 +70,17 @@
         <div class="grid">
           <div class="card">
             <div class="card-title">Total Users</div>
-            <div class="metric">{{$total_users}}</div>
+            <div class="metric">{{count($users)}}</div>
             <div class="muted">Active in last 24h</div>
           </div>
           <div class="card">
             <div class="card-title">Total Transactions</div>
-            <div class="metric">{{$total_transactions}}</div>
+            <div class="metric">{{count($transactions)}}</div>
             <div class="muted">Updated now</div>
           </div>
           <div class="card">
             <div class="card-title">Tickets Open</div>
-            <div class="metric" id="metricTickets">0</div>
+            <div class="metric">{{ $tickets->where('status', 'open')->count() }}</div>
             <div class="muted">Awaiting response</div>
           </div>
         </div>
@@ -98,21 +98,18 @@
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                    <td>2024-10-01 10:00</td>
-                    <td>Jane Doe</td>
-                    <td>Logged in</td>
-                    <td><span class="status success">Success</span></td>
-                </tr>
-                <tr>
-                    <td>2024-10-01 09:45</td>
-                    <td>John Smith</td>
-                    <td>Updated profile</td>
-                    <td><span class="status success">Success</span></td>
-                </tr>
-                {{-- <tr>
-                  <td colspan="4" class="muted">No recent activity</td>
-                </tr> --}}
+                @forelse ($activities as $activity)
+                    <tr>
+                        <td>{{$activity->created_at}}</td>
+                        <td>{{$activity->user->email}}</td>
+                        <td>{{$activity->action}}</td>
+                        <td><span class="status success">Success</span></td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="4" class="muted">No recent activity</td>
+                    </tr>
+                @endforelse
               </tbody>
             </table>
           </div>
@@ -126,7 +123,6 @@
             <div class="card-title">Users</div>
             <div class="row-actions">
               <input id="userSearch" class="search" type="search" placeholder="Search users…" />
-              <button class="btn primary" id="addUserBtn">+ New</button>
             </div>
           </div>
           <div class="table-responsive">
@@ -136,12 +132,28 @@
                   <th>Name</th>
                   <th>Email</th>
                   <th>Role</th>
+                  <th>Balance</th>
                   <th>Status</th>
                   <th>Joined</th>
                   <th></th>
                 </tr>
               </thead>
-              <tbody></tbody>
+              <tbody>
+                @forelse ($users as $user)
+                    <tr>
+                        <td>{{$user->firstname.' '.$user->lastname}}</td>
+                        <td>{{$user->email}}</td>
+                        <td>{{$user->is_admin ? 'Admin' : 'User'}}</td>
+                        <td>{{$user->bankAccount->balance}}</td>
+                        <td><span class="status success">Active</span></td>
+                        <td>{{$user->created_at}}</td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="4" class="muted">No recent user</td>
+                    </tr>
+                @endforelse
+              </tbody>
             </table>
           </div>
         </div>
@@ -159,6 +171,7 @@
                 <option value="pending">Pending</option>
                 <option value="failed">Failed</option>
               </select>
+              <button class="btn primary" onclick="window.location.href='{{ route('admin.transactions') }}'">+ New</button>
             </div>
           </div>
           <div class="table-responsive">
@@ -171,9 +184,36 @@
                   <th>Method</th>
                   <th>Status</th>
                   <th>Date</th>
+                  <th></th>
                 </tr>
               </thead>
-              <tbody></tbody>
+              <tbody>
+                @forelse ($transactions as $transaction)
+                    <tr>
+                        <td>{{$transaction->transaction_id}}</td>
+                        <td>{{$transaction->user->firstname.' '.$transaction->user->lastname}}</td>
+                        <td>{{$transaction->amount}}</td>
+                        <td>{{$transaction->method}}</td>
+                        <td><span class="status success">{{$transaction->status}}</span></td>
+                        <td>{{$transaction->created_at}}</td>
+                        <td>
+                            <button type="submit" class="btn danger" style="background-color: green;" onclick="window.location.href='{{ route('admin.edit.transaction', $transaction->id) }}'"> Edit</button>
+                        </td>
+                        <td onclick="return confirm('Are you sure to delete this transaction?')">
+                            <form method="POST" action="{{ route('admin.delete.transaction',$transaction->id) }}">
+                                @csrf
+                                @method('DELETE')
+
+                                <button type="submit" class="btn danger" style="background-color: red;"> Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="4" class="muted">No recent transaction</td>
+                    </tr>
+                @endforelse
+              </tbody>
             </table>
           </div>
         </div>
@@ -181,44 +221,52 @@
 
       <!-- SUPPORT -->
       <section class="route hidden" id="route-support">
-        <div class="grid two">
-          <div class="card">
-            <div class="card-title">Open Tickets</div>
-            <div class="table-responsive">
-              <table class="table" id="ticketsTable">
-                <thead>
-                  <tr>
-                    <th>ID</th>
-                    <th>Subject</th>
-                    <th>User</th>
-                    <th>Priority</th>
-                    <th>Status</th>
-                  </tr>
-                </thead>
-                <tbody></tbody>
-              </table>
+        <div class="card">
+          <div class="card-title-row">
+            <div class="card-title">Tickets</div>
+            <div class="row-actions">
+              <select id="txnFilter" class="select">
+                <option value="all">All</option>
+                <option value="success">Open</option>
+                <option value="pending">In Progress</option>
+                <option value="failed">Closed</option>
+              </select>
             </div>
           </div>
-          {{-- <div class="card">
-            <div class="card-title">New Ticket</div>
-            <form id="ticketForm" class="form">
-              <label>Subject
-                <input required id="tSubject" type="text" />
-              </label>
-              <label>Message
-                <textarea required id="tMessage" rows="5"></textarea>
-              </label>
-              <label>Priority
-                <select id="tPriority">
-                  <option>Low</option>
-                  <option>Medium</option>
-                  <option>High</option>
-                </select>
-              </label>
-              <button class="btn primary" type="submit">Submit</button>
-            </form>
-            <p class="muted" id="ticketNotice" aria-live="polite"></p>
-          </div> --}}
+          <div class="table-responsive">
+            <table class="table" id="txTable">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>User</th>
+                  <th>Subject</th>
+                  <th>Priority</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                @forelse ($tickets as $ticket)
+                    <tr>
+                        <td>{{$ticket->ticket_id}}</td>
+                        <td>{{$ticket->user->firstname.' '.$ticket->user->lastname}}</td>
+                        <td>{{$ticket->subject}}</td>
+                        <td>{{$ticket->priority}}</td>
+                        <td><span class="status success">{{$ticket->status}}</span></td>
+                        <td>{{$ticket->created_at}}</td>
+                        <td>
+                            <button type="submit" class="btn danger" style="background-color: green;" onclick="window.location.href='{{ route('admin.edit.ticket', $ticket->id) }}'"> Edit</button>
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="4" class="muted">No recent ticket</td>
+                    </tr>
+                @endforelse
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
@@ -261,24 +309,40 @@
         </div>
 
         <!-- Profile Form -->
-        <form id="profileForm" class="profile-form">
-        <div class="form-group">
-            <label for="profileName">Full Name</label>
-            <input type="text" id="profileName" value="{{Auth::user()->firstname.' '.Auth::user()->lastname}}">
-        </div>
-        <div class="form-group">
-            <label for="profileEmail">Email</label>
-            <input type="email" id="profileEmail" value="{{Auth::user()->email}}">
-        </div>
-        <div class="form-group">
-            <label for="profilePassword">New Password</label>
-            <input type="password" id="profilePassword" placeholder="Enter new password">
-        </div>
-        <div class="form-group">
-            <label for="profilePassword">Confirm Password</label>
-            <input type="password" id="profilePassword" placeholder="Confirm new password">
-        </div>
-        <button type="submit" class="btn-save">Save Changes</button>
+        <form class="profile-form" method="POST" action="{{ route('admin.update.profile') }}">
+            @csrf
+            @method('PUT')
+
+            <div class="form-group">
+                <label for="profileName">First Name</label>
+                <input type="text" id="profileName" name="firstname" value="{{Auth::user()->firstname}}">
+                @error('firstname') <div style="color:red">{{ $message }}</div> @enderror
+            </div>
+            <div class="form-group">
+                <label for="profileName">Last Name</label>
+                <input type="text" id="profileName" name="lastname" value="{{Auth::user()->lastname}}">
+                @error('lastname') <div style="color:red">{{ $message }}</div> @enderror
+            </div>
+            <div class="form-group">
+                <label for="profileEmail">Email</label>
+                <input type="email" id="profileEmail" name="email" value="{{Auth::user()->email}}">
+                @error('email') <div style="color:red">{{ $message }}</div> @enderror
+            </div>
+            <div class="form-group">
+                <label for="profilePassword">Old Password</label>
+                <input type="password" id="profilePassword" name="oldpassword" placeholder="Enter old password">
+                @error('oldpassword') <div style="color:red">{{ $message }}</div> @enderror
+            </div>
+            <div class="form-group">
+                <label for="profilePassword">New Password</label>
+                <input type="password" id="profilePassword" name="password" placeholder="Enter new password">
+                @error('password') <div style="color:red">{{ $message }}</div> @enderror
+            </div>
+            <div class="form-group">
+                <label for="profilePassword">Confirm Password</label>
+                <input type="password" id="profilePassword" name="password_confirmation" placeholder="Confirm new password">
+            </div>
+            <button type="submit" class="btn-save">Save Changes</button>
         </form>
     </div>
     </section>

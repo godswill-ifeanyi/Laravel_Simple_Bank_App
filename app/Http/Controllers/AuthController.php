@@ -45,7 +45,7 @@ class AuthController extends Controller
             'user_id' => $user->id,
             'account_number' => rand(1000000000000000, 9999999999999999),
             'account_type' => $request->account_type,
-            'rounting_number' => rand(100000000, 999999999),
+            'routing_number' => rand(100000000, 999999999),
             'balance' => 0.00,
         ]);
 

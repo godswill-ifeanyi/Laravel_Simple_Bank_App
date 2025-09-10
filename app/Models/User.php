@@ -3,7 +3,9 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Models\Ticket;
 use App\Models\BankAccount;
+use App\Models\Transaction;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -23,6 +25,7 @@ class User extends Authenticatable
         'email',
         'phone',
         'account_type',
+        'is_admin',
         'password',
         'last_login_at',
     ];
@@ -53,5 +56,15 @@ class User extends Authenticatable
     public function bankAccount()
     {
         return $this->hasOne(BankAccount::class);
+    }
+
+    public function transactions()
+    {
+        return $this->hasMany(Transaction::class);
+    }
+
+    public function tickets()
+    {
+        return $this->hasMany(Ticket::class);
     }
 }

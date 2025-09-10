@@ -16,10 +16,16 @@ class AdminMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (!Auth::check() || Auth::user()->is_admin !== 1) {
-            return redirect('/login')->with('message', 'You are not an admin');
-
+        if (!Auth::check()) {
+            // User not logged in
+            return redirect()->route('login.form')->with('message', 'Please login first.');
         }
+
+        if (Auth::user()->is_admin != 1) {
+            // User is logged in but not an admin
+            return redirect('/user')->with('error', 'Access denied. Admins only.');
+        }
+
         return $next($request);
     }
 }

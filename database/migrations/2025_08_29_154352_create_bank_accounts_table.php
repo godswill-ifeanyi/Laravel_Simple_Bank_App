@@ -16,7 +16,7 @@ return new class extends Migration
             $table->unsignedBigInteger('user_id');
             $table->bigInteger('account_number')->unique();
             $table->string('account_type');
-            $table->integer('rounting_number')->unique();
+            $table->integer('routing_number')->unique();
             $table->decimal('balance', 15, 2)->default(0);
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
             $table->timestamps();

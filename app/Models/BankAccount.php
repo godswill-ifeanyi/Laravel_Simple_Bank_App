@@ -11,7 +11,7 @@ class BankAccount extends Model
         'user_id',
         'account_number',
         'account_type',
-        'rounting_number',
+        'routing_number',
         'balance',
     ];
 

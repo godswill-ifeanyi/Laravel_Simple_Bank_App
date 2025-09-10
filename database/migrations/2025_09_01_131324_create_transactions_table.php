@@ -13,9 +13,12 @@ return new class extends Migration
     {
         Schema::create('transactions', function (Blueprint $table) {
             $table->id();
+            $table->string('transaction_id')->unique();
             $table->unsignedBigInteger('user_id');
             $table->integer('amount');
             $table->string('method');
+            $table->string('subject');
+            $table->text('message');
             $table->enum('status', ['pending', 'success', 'failed'])->default('pending');
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
             $table->timestamps();

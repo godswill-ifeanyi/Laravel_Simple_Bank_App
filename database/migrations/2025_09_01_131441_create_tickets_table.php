@@ -13,9 +13,11 @@ return new class extends Migration
     {
         Schema::create('tickets', function (Blueprint $table) {
             $table->id();
+            $table->string('ticket_id')->unique();
             $table->unsignedBigInteger('user_id');
             $table->string('subject');
             $table->text('message');
+            $table->string('image');
             $table->enum('priority', ['low', 'medium', 'high'])->default('low');
             $table->enum('status', ['open', 'in_progress', 'closed'])->default('open');
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');

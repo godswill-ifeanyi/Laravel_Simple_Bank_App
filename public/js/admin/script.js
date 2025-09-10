@@ -11,28 +11,6 @@ const state = {
   }
 };
 
-// Demo data
-const users = [
-  {name:'Ada Lovelace', email:'ada@example.com', role:'Admin', status:'active', joined:'2024-10-11'},
-  {name:'Grace Hopper', email:'grace@example.com', role:'Manager', status:'active', joined:'2025-02-04'},
-  {name:'Linus Torvalds', email:'linus@example.com', role:'User', status:'suspended', joined:'2023-08-22'},
-  {name:'Tim Berners-Lee', email:'tim@example.com', role:'User', status:'active', joined:'2022-12-01'},
-  {name:'Margaret Hamilton', email:'margaret@example.com', role:'Support', status:'active', joined:'2023-03-19'}
-];
-
-const transactions = [
-  {id:'TX-302112', user:'Ada Lovelace', amount:120.50, method:'Card', status:'success', date:'2025-08-20'},
-  {id:'TX-302113', user:'Grace Hopper', amount:12.99, method:'Wallet', status:'pending', date:'2025-08-22'},
-  {id:'TX-302114', user:'Linus Torvalds', amount:250.00, method:'Bank', status:'failed', date:'2025-08-21'},
-  {id:'TX-302115', user:'Tim Berners-Lee', amount:43.10, method:'Card', status:'success', date:'2025-08-25'},
-  {id:'TX-302116', user:'Margaret Hamilton', amount:75.00, method:'Card', status:'success', date:'2025-08-28'}
-];
-
-const tickets = [
-  {id:'SUP-101', subject:'Unable to login', user:'Linus Torvalds', priority:'High', status:'Open'},
-  {id:'SUP-102', subject:'Refund inquiry', user:'Grace Hopper', priority:'Low', status:'Open'}
-];
-
 // Utilities
 function formatCurrency(n){
   const cur = state.settings.currency || 'USD';
@@ -61,89 +39,10 @@ function initRouting(){
   });
 }
 
-// Renders
-/* function renderHome(){
-  byId('metricUsers').textContent = users.length;
-  const revenue = transactions.filter(t => t.status==='success').reduce((a,b)=>a+b.amount,0);
-  byId('metricRevenue').textContent = formatCurrency(revenue);
-  byId('metricTickets').textContent = tickets.length;
-
-  const tb = byId('activityTable').querySelector('tbody');
-  tb.innerHTML = '';
-  const recent = [
-    {time:'Just now', user:'Ada Lovelace', action:'Created ticket', status:'success'},
-    {time:'5 min ago', user:'Tim Berners-Lee', action:'Paid invoice', status:'success'},
-    {time:'12 min ago', user:'Grace Hopper', action:'Payment pending', status:'pending'},
-    {time:'22 min ago', user:'Linus Torvalds', action:'Payment failed', status:'failed'},
-  ];
-  recent.forEach(r => {
-    const tr = document.createElement('tr');
-    tr.innerHTML = `
-      <td>${r.time}</td>
-      <td>${r.user}</td>
-      <td>${r.action}</td>
-      <td>${badge(r.status)}</td>
-    `;
-    tb.appendChild(tr);
-  });
-} */
 function badge(kind){
   const cls = kind === 'success' ? 'success' : kind === 'pending' ? 'pending' : kind === 'failed' ? 'failed' : kind;
   const label = kind[0].toUpperCase() + kind.slice(1);
   return `<span class="badge ${cls}">${label}</span>`;
-}
-function renderUsers(filter=''){
-  const tb = byId('usersTable').querySelector('tbody');
-  tb.innerHTML = '';
-  users
-    .filter(u => (u.name+u.email+u.role+u.status).toLowerCase().includes(filter.toLowerCase()))
-    .forEach(u => {
-      const tr = document.createElement('tr');
-      tr.innerHTML = `
-        <td>${u.name}</td>
-        <td>${u.email}</td>
-        <td>${u.role}</td>
-        <td>${badge(u.status)}</td>
-        <td>${u.joined}</td>
-        <td style="text-align:right">
-          <button class="btn">Edit</button>
-        </td>
-      `;
-      tb.appendChild(tr);
-    });
-}
-function renderTx(filter='all'){
-  const tb = byId('txTable').querySelector('tbody');
-  tb.innerHTML = '';
-  transactions
-    .filter(t => filter==='all' ? true : t.status===filter)
-    .forEach(t => {
-      const tr = document.createElement('tr');
-      tr.innerHTML = `
-        <td>${t.id}</td>
-        <td>${t.user}</td>
-        <td>${formatCurrency(t.amount)}</td>
-        <td>${t.method}</td>
-        <td>${badge(t.status)}</td>
-        <td>${t.date}</td>
-      `;
-      tb.appendChild(tr);
-    });
-}
-function renderTickets(){
-  const tb = byId('ticketsTable').querySelector('tbody');
-  tb.innerHTML = '';
-  tickets.forEach(t => {
-    const tr = document.createElement('tr');
-    tr.innerHTML = `
-      <td>${t.id}</td>
-      <td>${t.subject}</td>
-      <td>${t.user}</td>
-      <td>${t.priority}</td>
-      <td>${t.status}</td>
-    `;
-    tb.appendChild(tr);
-  });
 }
 
 // Events

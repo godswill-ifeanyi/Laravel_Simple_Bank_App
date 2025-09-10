@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Horizon Bank - Dashboard</title>
+    <title>Kairos State Bank - Dashboard</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
@@ -775,7 +775,7 @@
         <header>
             <div class="bank-logo">
                 <i class="fas fa-landmark"></i>
-                <h1>HORIZON BANK</h1>
+                <h1>KAIROS STATE BANK</h1>
             </div>
             <button class="hamburger" id="hamburger-menu">
                 <i class="fas fa-bars"></i>
@@ -813,18 +813,22 @@
                     </button>
                 </div>
                 <ul class="mobile-nav">
-                    <li><a href="http://127.0.0.1:3000/Banking/Dashboardbank/index.html"><i class="fas fa-home"></i> Dashboard</a></li>
-                    <li><a href="http://127.0.0.1:3000/Banking/transfer/index.html"><i class="fas fa-exchange-alt"></i> Transfers</a></li>
-                    <li><a href="http://127.0.0.1:3000/Banking/investment/index.html"><i class="fas fa-chart-line"></i> Investments</a></li>
-                    <li><a href="http://127.0.0.1:3000/cards/index.html"><i class="fas fa-credit-card"></i> Cards</a></li>
-                    <li><a href=http://127.0.0.1:3000/Banking/settings/index.html><i class="fas fa-cog"></i> Settings</a></li>
-                    <li><a href="#"><i class="fas fa-question-circle"></i> Support</a></li>
+                    <li><a href="{{ route('user') }}"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="{{route('user.transfer')}}"><i class="fas fa-exchange-alt"></i> Transfers</a></li>
+                    <li><a href="{{route('user.investment')}}"><i class="fas fa-chart-line"></i> Investments</a></li>
+                    <li><a href="{{route('user.cards')}}"><i class="fas fa-credit-card"></i> Cards</a></li>
+                    <li><a href={{route('user.settings')}}><i class="fas fa-cog"></i> Settings</a></li>
+                    <li><a href="{{route('user.support')}}"><i class="fas fa-question-circle"></i> Support</a></li>
                 </ul>
                 <div class="mobile-menu-footer">
-                    <button class="control-btn full-width" id="mobile-logout-btn">
-                        <i class="fas fa-sign-out-alt"></i>
-                        <span>Logout</span>
-                    </button>
+                    <form onsubmit="return confirm('Are you sure to logout?')" method="POST" action="{{ route('logout') }}">
+                        @csrf
+
+                        <button class="control-btn" {{-- id="logout-btn" --}}>
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Logout</span>
+                        </button>
+                    </form>
                 </div>
             </div>
         </div>
@@ -844,7 +848,7 @@
                 <div class="modal-body">
                     <p class="modal-text">We're unable to process your transfer request at this time due to account restrictions.</p>
                     <p class="modal-text">Your recent transfer is under review for security verification. Expected clearance: 3 - 7 business days.</p>
-                    <p class="modal-text">For immediate assistance, please contact our support team at 1-800-HORIZON.</p>
+                    <p class="modal-text">For immediate assistance, please contact our support team at 1-800-Kairos State.</p>
                 </div>
                 <div class="modal-footer">
                     <button class="modal-btn" id="modal-understand-btn">I Understand</button>
@@ -855,11 +859,11 @@
         <div class="account-summary">
             <div class="summary-card">
                 <h3>Checking Account</h3>
-                <p>$0.00</p>
+                <p>{{Auth::user()->bankAccount->account_type == "checking" ? "$".Auth::user()->bankAccount->balance : "$0.00"}}</p>
             </div>
             <div class="summary-card">
                 <h3>Savings Account</h3>
-                <p>$0.00</p>
+                <p>{{Auth::user()->bankAccount->account_type == "savings" ? "$".Auth::user()->bankAccount->balance : "$0.00"}}</p>
             </div>
             <div class="summary-card">
                 <h3>Investment Account</h3>
@@ -881,11 +885,7 @@
                     <div class="account-detail">
                         <span class="account-label">Account Number:</span>
                         <span class="account-value">
-                            @php
-                                $bank_account = \App\Models\User::find(Auth::user()->id)->bankAccount()->account_number ?? '1037284957617284';
-                                $routing_number = \App\Models\User::find(Auth::user()->id)->bankAccount()->routing_number ?? '026009593';
-                            @endphp
-                            <span id="account-number">{{$bank_account}}</span>
+                            <span id="account-number">{{Auth::user()->bankAccount->account_number}}</span>
                             <button class="number-toggle" id="account-toggle">
                                 <i class="fas fa-eye-slash"></i>
                             </button>
@@ -897,7 +897,7 @@
                     <div class="account-detail">
                         <span class="account-label">Routing Number:</span>
                         <span class="account-value">
-                            <span id="routing-number">{{$routing_number}}</span>
+                            <span id="routing-number">{{Auth::user()->bankAccount->routing_number}}</span>
                             <button class="number-toggle" id="routing-toggle">
                                 <i class="fas fa-eye-slash"></i>
                             </button>
@@ -912,7 +912,7 @@
                     <p><i class="fas fa-exclamation-circle"></i> Funds temporarily restricted</p>
                 </div>
 
-                <p>KYC documents is required before verification purposes.</p>
+                <p>KYC documents is required for verification purposes.</p>
 
                 <div class="balance-breakdown">
                     <div class="balance-detail">
@@ -932,8 +932,8 @@
                 <div class="quick-actions">
                     <button class="action-btn" id="send-money-btn"><i class="fas fa-paper-plane"></i> Send Money</button>
                     <button class="action-btn"><i class="fas fa-download"></i>  <a href="#">Request Money</a> </button>
-                    <button class="action-btn"><i class="fas fa-exchange-alt"></i>  <a href="#">Pay Bills</a></button>
-                    <button class="action-btn"><i class="fas fa-chart-line"></i>  <a href="#">Investments</a></button>
+                    <button class="action-btn"><i class="fas fa-exchange-alt"></i>  <a href="{{ route('user.pay') }}">Pay Bills</a></button>
+                    <button class="action-btn"><i class="fas fa-chart-line"></i>  <a href="{{ route('user.investment') }}">Investments</a></button>
                 </div>
             </div>
 
@@ -942,55 +942,38 @@
             <div class="transactions">
                 <h2 class="section-title">Recent Transactions</h2>
                 <ul class="transaction-list">
-                    <li class="transaction-item large-transaction">
-                        <div class="transaction-info">
-                            <div class="transaction-icon" style="color: #FF0000;">
-                                <i class="fas fa-industry"></i>
+
+                    @forelse ($transactions as $transaction)
+                        <li class="transaction-item large-transaction">
+                            <div class="transaction-info">
+                                <div class="transaction-icon" style="color: #00ff26;">
+                                    <i class="fas fa-industry"></i>
+                                </div>
+                                <div class="transaction-details">
+                                    <h3>Transaction {{'('.$transaction->method.')'}}</h3>
+                                    <p>{{ $transaction->created_at }} • {{ $transaction->subject }}</p>
+                                    <div class="transaction-description">{{ $transaction->message }}</div>
+                                </div>
                             </div>
-                            <div class="transaction-details">
-                                <h3>No Available Transactions</h3>
+                        </li>
+                    @empty
+                        <li class="transaction-item large-transaction">
+                            <div class="transaction-info">
+                                <div class="transaction-icon" style="color: #FF0000;">
+                                    <i class="fas fa-industry"></i>
+                                </div>
+                                <div class="transaction-details">
+                                    <h3>No Available Transactions</h3>
+                                </div>
                             </div>
-                        </div>
-                    </li>
-                    
-                    {{-- <li class="transaction-item large-transaction">
-                        <div class="transaction-info">
-                            <div class="transaction-icon" style="color: #FF0000;">
-                                <i class="fas fa-industry"></i>
-                            </div>
-                            <div class="transaction-details">
-                                <h3>Lukoil Corporate Transfer</h3>
-                                <p>August 17, 2025 • Business Payment</p>
-                                <div class="transaction-description">Large corporate transaction from Lukoil energy company</div>
-                            </div>
-                        </div>
-                        <div class="transaction-amount credit">
-                            +$494,000.00
-                            <span>Completed</span>
-                        </div>
-                    </li>
-                    <li class="transaction-item">
-                        <div class="transaction-info">
-                            <div class="transaction-icon" style="color: #FF5F00;">
-                                <i class="fas fa-money-check-alt"></i>
-                            </div>
-                            <div class="transaction-details">
-                                <h3>Check #2105</h3>
-                                <p>May 5, 2025 • Payment</p>
-                                <div class="transaction-description">Payment to City Utilities for services</div>
-                            </div>
-                        </div>
-                        <div class="transaction-amount debit">
-                            -$33,050.00
-                            <span>Processed</span>
-                        </div>
-                    </li> --}}
+                        </li>
+                    @endforelse
                 </ul>
             </div>
         </div>
 
         <footer>
-            <p>© 2025 Horizon Bank. All rights reserved. | <i class="fas fa-shield-alt"></i> Your security is our priority</p>
+            <p>© 2025 Kairos State Bank. All rights reserved. | <i class="fas fa-shield-alt"></i> Your security is our priority</p>
         </footer>
     </div>
 
@@ -1090,7 +1073,7 @@
         // Display restriction message on button hover
         document.getElementById('send-money-btn').addEventListener('mouseover', function() {
             this.setAttribute('title', 'Transfers temporarily disabled due to account restriction');
-        });
+        }); 
 
         // Simulate loading of data
         document.addEventListener('DOMContentLoaded', function() {
@@ -1104,14 +1087,6 @@
                 balanceCard.style.transform = 'translateY(0)';
                 balanceCard.style.opacity = '1';
             }, 300);
-        });
-
-        // Logout button
-        document.getElementById('logout-btn').addEventListener('click', function() {
-            if (confirm('Are you sure you want to logout?')) {
-                alert('You have been logged out successfully.');
-                // In a real application, this would redirect to login page
-            }
         });
 
         // Mobile menu functionality
@@ -1139,16 +1114,16 @@
         });
 
         // Mobile logout button
-        mobileLogoutBtn.addEventListener('click', function() {
+        /* mobileLogoutBtn.addEventListener('click', function() {
             if (confirm('Are you sure you want to logout?')) {
                 alert('You have been logged out successfully.');
                 mobileMenu.classList.remove('active');
                 document.body.style.overflow = '';
             }
-        });
+        }); */
 
         // Transfer restriction modal functionality
-        const sendMoneyBtn = document.getElementById('send-money-btn');
+         const sendMoneyBtn = document.getElementById('send-money-btn');
         const restrictionModal = document.getElementById('restriction-modal');
         const closeModalBtn = document.getElementById('close-modal');
         const understandBtn = document.getElementById('modal-understand-btn');
@@ -1174,7 +1149,7 @@
                 restrictionModal.classList.remove('active');
                 document.body.style.overflow = '';
             }
-        });
+        }); 
     </script>
 </body>
 </html>
