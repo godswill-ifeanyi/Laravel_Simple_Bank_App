@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kairos State Bank - Dashboard</title>
+    <title>Adriatic Trust - Dashboard</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
@@ -12,21 +12,21 @@
             box-sizing: border-box;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
-
+        
         body {
-            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            background: linear-gradient(135deg, #0a1128, #000204, #000509);
             background-size: 400% 400%;
             animation: gradientBG 15s ease infinite;
             color: #fff;
             min-height: 100vh;
             transition: all 0.3s ease;
         }
-
+        
         body.dark-mode {
-            background: linear-gradient(135deg, #0a1128, #001a33, #003366);
+            background: linear-gradient(135deg, #0a1128, #000204, #000509);
             color: #e0e0e0;
         }
-
+        
         @keyframes gradientBG {
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
@@ -41,7 +41,7 @@
             margin: 0 auto;
             padding: 20px;
         }
-
+        
         header {
             display: flex;
             justify-content: space-between;
@@ -50,43 +50,43 @@
             margin-bottom: 30px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.2);
         }
-
+        
         .bank-logo {
             display: flex;
             align-items: center;
         }
-
+        
         .bank-logo i {
             font-size: 32px;
             margin-right: 15px;
         }
-
+        
         .bank-logo h1 {
             font-size: 28px;
             font-weight: 700;
         }
-
+        
         .user-info {
             text-align: right;
         }
-
+        
         .user-info h2 {
             font-size: 22px;
             margin-bottom: 5px;
         }
-
+        
         .user-info p {
             font-size: 14px;
             opacity: 0.8;
         }
-
+        
         .header-controls {
             display: flex;
             gap: 15px;
             margin-top: 10px;
             justify-content: flex-end;
         }
-
+        
         .control-btn {
             background: rgba(255, 255, 255, 0.1);
             border: none;
@@ -100,31 +100,31 @@
             align-items: center;
             gap: 5px;
         }
-
+        
         .control-btn:hover {
             background: rgba(255, 255, 255, 0.2);
         }
-
+        
         .main-content {
             display: grid;
             grid-template-columns: 1fr 2fr;
             gap: 30px;
             margin-bottom: 40px;
         }
-
+        
         .balance-card {
-            background: rgba(255, 255, 255, 0.15);
+            background: rgba(8, 0, 0, 0.15);
             backdrop-filter: blur(10px);
             border-radius: 20px;
             padding: 30px;
             box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
             text-align: center;
         }
-
+        
         body.dark-mode .balance-card {
             background: rgba(0, 0, 0, 0.3);
         }
-
+        
         .balance-title {
             font-size: 18px;
             margin-bottom: 15px;
@@ -134,7 +134,7 @@
             align-items: center;
             gap: 10px;
         }
-
+        
         .balance-toggle {
             background: none;
             border: none;
@@ -142,7 +142,7 @@
             cursor: pointer;
             font-size: 16px;
         }
-
+        
         .balance-amount {
             font-size: 42px;
             font-weight: 700;
@@ -151,11 +151,11 @@
             text-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
             transition: all 0.3s ease;
         }
-
+        
         .balance-hidden {
             filter: blur(8px);
         }
-
+        
         .account-details {
             background: rgba(255, 255, 255, 0.1);
             border-radius: 10px;
@@ -163,33 +163,33 @@
             margin: 20px 0;
             text-align: left;
         }
-
+        
         body.dark-mode .account-details {
             background: rgba(0, 0, 0, 0.2);
         }
-
+        
         .account-detail {
             display: flex;
             justify-content: space-between;
             margin-bottom: 10px;
             font-size: 14px;
         }
-
+        
         .account-detail:last-child {
             margin-bottom: 0;
         }
-
+        
         .account-label {
             opacity: 0.8;
         }
-
+        
         .account-value {
             font-weight: 600;
             display: flex;
             align-items: center;
             gap: 8px;
         }
-
+        
         .copy-btn {
             background: none;
             border: none;
@@ -198,11 +198,11 @@
             font-size: 12px;
             opacity: 0.7;
         }
-
+        
         .copy-btn:hover {
             opacity: 1;
         }
-
+        
         .number-toggle {
             background: none;
             border: none;
@@ -212,35 +212,35 @@
             opacity: 0.7;
             margin-left: 5px;
         }
-
+        
         .number-toggle:hover {
             opacity: 1;
         }
-
+        
         .restriction-notice {
-            background: rgba(255, 0, 0, 0.2);
-            border: 1px solid rgba(255, 0, 0, 0.3);
+            background: rgba(14, 0, 0, 0.2);
+            border: 1px solid rgba(19, 3, 3, 0.8);
             border-radius: 10px;
             padding: 15px;
             margin-bottom: 20px;
         }
-
+        
         body.dark-mode .restriction-notice {
-            background: rgba(255, 0, 0, 0.3);
+            background: rgba(17, 1, 1, 0.3);
         }
-
+        
         .restriction-notice i {
-            color: #ff4d4d;
+            color: #040000;
             margin-right: 10px;
         }
-
+        
         .quick-actions {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 15px;
             margin-top: 25px;
         }
-
+        
         .action-btn {
             background: rgba(255, 255, 255, 0.1);
             border: none;
@@ -251,22 +251,22 @@
             cursor: pointer;
             transition: all 0.3s;
         }
-
+        
         .action-btn:hover {
             background: rgba(255, 255, 255, 0.2);
             transform: translateY(-2px);
         }
-
+        
         .action-btn:disabled {
             opacity: 0.5;
             cursor: not-allowed;
         }
-
+        
         .action-btn:disabled:hover {
             transform: none;
             background: rgba(255, 255, 255, 0.1);
         }
-
+        
         .transactions {
             background: rgba(255, 255, 255, 0.15);
             backdrop-filter: blur(10px);
@@ -276,22 +276,22 @@
             max-height: 600px;
             overflow-y: auto;
         }
-
+        
         body.dark-mode .transactions {
             background: rgba(0, 0, 0, 0.3);
         }
-
+        
         .section-title {
             font-size: 22px;
             margin-bottom: 25px;
             padding-bottom: 10px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.2);
         }
-
+        
         .transaction-list {
             list-style: none;
         }
-
+        
         .transaction-item {
             display: flex;
             justify-content: space-between;
@@ -299,12 +299,12 @@
             padding: 15px 0;
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
-
+        
         .transaction-info {
             display: flex;
             align-items: center;
         }
-
+        
         .transaction-icon {
             width: 45px;
             height: 45px;
@@ -316,56 +316,56 @@
             margin-right: 15px;
             font-size: 18px;
         }
-
+        
         body.dark-mode .transaction-icon {
             background: rgba(0, 0, 0, 0.2);
         }
-
+        
         .transaction-details h3 {
             font-size: 16px;
             margin-bottom: 5px;
         }
-
+        
         .transaction-details p {
             font-size: 13px;
             opacity: 0.7;
         }
-
+        
         .transaction-description {
             font-size: 12px;
             opacity: 0.8;
             margin-top: 4px;
             font-style: italic;
         }
-
+        
         .transaction-amount {
             font-weight: 600;
             font-size: 17px;
             text-align: right;
         }
-
+        
         .transaction-amount span {
             display: block;
             font-size: 12px;
             opacity: 0.7;
             font-weight: normal;
         }
-
+        
         .debit {
             color: #ff4d4d;
         }
-
+        
         .credit {
             color: #4dff4d;
         }
-
+        
         .account-summary {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 20px;
             margin-bottom: 40px;
         }
-
+        
         .summary-card {
             background: rgba(255, 255, 255, 0.15);
             backdrop-filter: blur(10px);
@@ -374,22 +374,22 @@
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
             text-align: center;
         }
-
+        
         body.dark-mode .summary-card {
             background: rgba(0, 0, 0, 0.3);
         }
-
+        
         .summary-card h3 {
             font-size: 16px;
             margin-bottom: 10px;
             opacity: 0.9;
         }
-
+        
         .summary-card p {
             font-size: 24px;
             font-weight: 600;
         }
-
+        
         footer {
             text-align: center;
             padding: 20px 0;
@@ -397,54 +397,54 @@
             font-size: 14px;
             opacity: 0.8;
         }
-
+        
         .large-transaction {
             animation: pulse 2s infinite;
-            border-left: 4px solid #fdbb2d;
+            border-left: 4px solid #070501db;
             padding-left: 10px;
         }
-
+        
         @keyframes pulse {
             0% { background-color: rgba(253, 187, 45, 0.1); }
             50% { background-color: rgba(253, 187, 45, 0.3); }
             100% { background-color: rgba(253, 187, 45, 0.1); }
         }
-
+        
         .balance-breakdown {
             margin-top: 20px;
             text-align: left;
             border-top: 1px solid rgba(255, 255, 255, 0.1);
             padding-top: 15px;
         }
-
+        
         .balance-detail {
             display: flex;
             justify-content: space-between;
             margin-bottom: 8px;
             font-size: 14px;
         }
-
+        
         .balance-detail .label {
             opacity: 0.8;
         }
-
+        
         .balance-detail .value {
             font-weight: 600;
         }
-
+        
         .theme-switch {
             position: relative;
             display: inline-block;
             width: 60px;
             height: 28px;
         }
-
+        
         .theme-switch input {
             opacity: 0;
             width: 0;
             height: 0;
         }
-
+        
         .slider {
             position: absolute;
             cursor: pointer;
@@ -456,7 +456,7 @@
             transition: .4s;
             border-radius: 34px;
         }
-
+        
         .slider:before {
             position: absolute;
             content: "";
@@ -468,15 +468,15 @@
             transition: .4s;
             border-radius: 50%;
         }
-
+        
         input:checked + .slider {
             background-color: #1a2a6c;
         }
-
+        
         input:checked + .slider:before {
             transform: translateX(32px);
         }
-
+        
         /* Modal Styles */
         .modal {
             display: none;
@@ -490,11 +490,11 @@
             align-items: center;
             justify-content: center;
         }
-
+        
         .modal.active {
             display: flex;
         }
-
+        
         .modal-content {
             background: linear-gradient(135deg, #1a2a6c, #b21f1f);
             border-radius: 20px;
@@ -505,11 +505,11 @@
             position: relative;
             animation: modalFadeIn 0.3s;
         }
-
+        
         body.dark-mode .modal-content {
             background: linear-gradient(135deg, #0a1128, #001a33);
         }
-
+        
         @keyframes modalFadeIn {
             from {
                 opacity: 0;
@@ -520,13 +520,13 @@
                 transform: translateY(0);
             }
         }
-
+        
         .modal-header {
             display: flex;
             align-items: center;
             margin-bottom: 20px;
         }
-
+        
         .modal-icon {
             width: 50px;
             height: 50px;
@@ -539,26 +539,26 @@
             font-size: 24px;
             color: #ff4d4d;
         }
-
+        
         .modal-title {
             font-size: 24px;
             font-weight: 600;
         }
-
+        
         .modal-body {
             margin-bottom: 25px;
         }
-
+        
         .modal-text {
             margin-bottom: 15px;
             line-height: 1.6;
         }
-
+        
         .modal-footer {
             display: flex;
             justify-content: flex-end;
         }
-
+        
         .modal-btn {
             background: rgba(255, 255, 255, 0.2);
             border: none;
@@ -569,11 +569,11 @@
             cursor: pointer;
             transition: all 0.3s;
         }
-
+        
         .modal-btn:hover {
             background: rgba(255, 255, 255, 0.3);
         }
-
+        
         .close-modal {
             position: absolute;
             top: 15px;
@@ -584,7 +584,7 @@
             font-size: 24px;
             cursor: pointer;
         }
-
+        
         /* Hamburger Menu Styles */
         .hamburger {
             display: none;
@@ -700,82 +700,84 @@
             width: 100%;
             justify-content: center;
         }
-
+        
         /* Mobile Responsiveness */
         @media (max-width: 900px) {
             .main-content {
                 grid-template-columns: 1fr;
             }
-
+            
             .account-summary {
                 grid-template-columns: repeat(2, 1fr);
             }
         }
-
+        
         @media (max-width: 600px) {
             .hamburger {
                 display: block;
             }
-
+            
             header {
                 flex-direction: column;
                 text-align: center;
                 padding-right: 50px;
             }
-
+            
             .bank-logo, .user-info {
                 width: 100%;
                 text-align: center;
             }
-
+            
             .user-info {
                 text-align: center;
                 margin-top: 15px;
             }
-
+            
             .header-controls {
                 justify-content: center;
             }
-
+            
             .account-summary {
                 grid-template-columns: 1fr;
             }
-
+            
             .quick-actions {
                 grid-template-columns: 1fr;
             }
-
+            
             .transaction-item {
                 flex-direction: column;
                 align-items: flex-start;
             }
-
+            
             .transaction-amount {
                 margin-top: 10px;
                 align-self: flex-end;
             }
-
+            
             .balance-amount {
                 font-size: 32px;
             }
-
+            
             .modal-content {
                 width: 95%;
                 padding: 20px;
             }
-
+            
             .modal-title {
                 font-size: 20px;
             }
         }
     </style>
+
+
 </head>
 <body>
     <div class="container">
         <header>
             <div class="bank-logo">
                 <i class="fas fa-landmark"></i>
-                <h1>KAIROS STATE BANK</h1>
+                <h1>Adriatic Trust</h1>
             </div>
             <button class="hamburger" id="hamburger-menu">
                 <i class="fas fa-bars"></i>
@@ -938,7 +940,6 @@
             </div>
 
 
-
             <div class="transactions">
                 <h2 class="section-title">Recent Transactions</h2>
                 <ul class="transaction-list">
@@ -973,7 +974,7 @@
         </div>
 
         <footer>
-            <p>© 2025 Kairos State Bank. All rights reserved. | <i class="fas fa-shield-alt"></i> Your security is our priority</p>
+            <p>© 2025 Adriatic Trust. All rights reserved. | <i class="fas fa-shield-alt"></i> Your security is our priority</p>
         </footer>
     </div>
 

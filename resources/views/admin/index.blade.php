@@ -49,7 +49,7 @@
     </nav>
 
     <div class="sidebar-footer">
-      <small>© <span id="year"></span> Kairos State Bank USA</small>
+      <small>© <span id="year"></span> Adriatic Trust USA</small>
     </div>
   </aside>
 
@@ -123,6 +123,7 @@
             <div class="card-title">Users</div>
             <div class="row-actions">
               <input id="userSearch" class="search" type="search" placeholder="Search users…" />
+              <button class="btn primary" onclick="window.location.href='{{ route('admin.users') }}'">+ New</button>
             </div>
           </div>
           <div class="table-responsive">

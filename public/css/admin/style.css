@@ -80,7 +80,7 @@ a{color:inherit;text-decoration:none}
 .badge.suspended{background:rgba(239,68,68,.14); border-color:rgba(239,68,68,.35); color:#fecaca}
 
 .form{display:flex; flex-direction:column; gap:10px}
-.form input[type="text"], .form input[type="number"], .form input[type="search"], .form textarea, .form select, .search, .select{
+.form input[type="text"], .form input[type="password"], .form input[type="email"], .form input[type="tel"], .form input[type="number"], .form input[type="search"], .form textarea, .form select, .search, .select{
   width:100%; padding:10px 12px; border-radius:12px; border:1px solid var(--border); background:#0b1224; color:var(--text);
 }
 .btn{padding:10px 14px; border:1px solid var(--border); border-radius:12px; background:#0b1224; color:var(--text); cursor:pointer}

@@ -18,6 +18,11 @@
     </header>
 
     <main class="content">
+        @if ($errors->any())
+            <script>
+                alert("{{ implode('\n', $errors->all()) }}");
+            </script>
+        @endif
       <!-- SUPPORT -->
       <section class="route" id="route-support">
         <div class="grid two">

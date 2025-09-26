@@ -33,6 +33,8 @@ Route::prefix('/admin')->middleware(['auth','admin'])->group(function () {
     Route::get('/', [AdminController::class, 'index'])->name('admin');
     Route::put('/update-profile', [AdminController::class, 'update_profile'])->name('admin.update.profile');
 
+    Route::get('/users', [AdminController::class, 'create_user'])->name('admin.users');
+    Route::post('/users', [AdminController::class, 'store_user'])->name('admin.add.user');
 
     Route::get('/transactions', [TransactionController::class, 'index'])->name('admin.transactions');
     Route::post('/transactions', [TransactionController::class, 'store'])->name('admin.add.transaction');

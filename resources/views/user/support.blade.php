@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kairos State Bank - Dashboard</title>
+    <title>Adriatic Trust - Dashboard</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
@@ -14,7 +14,7 @@
         }
 
         body {
-            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            background: linear-gradient(135deg, #0a1128, #000204, #000509);
             background-size: 400% 400%;
             animation: gradientBG 15s ease infinite;
             color: #fff;
@@ -775,7 +775,7 @@
         <header>
             <div class="bank-logo">
                 <i class="fas fa-landmark"></i>
-                <h1>KAIROS STATE BANK</h1>
+                <h1>Adriatic Trust</h1>
             </div>
             <button class="hamburger" id="hamburger-menu">
                 <i class="fas fa-bars"></i>
@@ -975,7 +975,7 @@
         </div>
 
         <footer>
-            <p>© 2025 Kairos State Bank. All rights reserved. | <i class="fas fa-shield-alt"></i> Your security is our priority</p>
+            <p>© 2025 Adriatic Trust. All rights reserved. | <i class="fas fa-shield-alt"></i> Your security is our priority</p>
         </footer>
     </div>
 

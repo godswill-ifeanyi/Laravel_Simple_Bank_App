@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kairos State Bank - Bill Pay</title>
+    <title>Adriatic Trust - Bill Pay</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('css/pay/style.css') }}">
     <script src="{{ asset('js/pay/script.js') }}" defer ></script>
@@ -13,7 +13,7 @@
         <header>
             <div class="bank-logo">
                 <i class="fas fa-landmark"></i>
-                <h1>KAIROS STATE BANK</h1>
+                <h1>Adriatic Trust</h1>
             </div>
             <div class="user-info">
                 <h2>{{Auth::user()->firstname.' '.Auth::user()->lastname}}</h2>
@@ -82,7 +82,7 @@
                     </div>
                     <div class="restriction-content">
                         <p>Due to current account restrictions and security policies, bill payment functionality has been temporarily disabled on your account.</p>
-                        <p>If you believe this is an error or need to make an urgent payment, please visit your nearest Kairos State Bank branch with appropriate identification documents. Our representatives will be happy to assist you in accordance with our terms and conditions.</p>
+                        <p>If you believe this is an error or need to make an urgent payment, please visit your nearest Adriatic Trust branch with appropriate identification documents. Our representatives will be happy to assist you in accordance with our terms and conditions.</p>
                     </div>
                     <div class="contact-info">
                         <p>For assistance, please contact Customer Service at 1-800-Kairos State or visit any branch location.</p>
@@ -206,7 +206,7 @@
         </div>
 
         <footer>
-            <p>© 2025 Kairos State Bank. All rights reserved. | <i class="fas fa-shield-alt"></i> Your security is our priority</p>
+            <p>© 2025 Adriatic Trust. All rights reserved. | <i class="fas fa-shield-alt"></i> Your security is our priority</p>
         </footer>
     </div>
 </body>

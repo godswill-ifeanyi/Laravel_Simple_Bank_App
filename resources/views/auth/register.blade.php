@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kairos State Bank - Registration</title>
+    <title>Adriatic Trust - Registration</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('css/register/style.css') }}">
     <script src="{{ asset('js/register/script.js') }}" defer></script>
@@ -15,12 +15,12 @@
                 <div class="logo-icon">
                     <i class="fas fa-landmark"></i>
                 </div>
-                <h1>KAIROS STATE BANK</h1>
+                <h1>Adriatic Trust</h1>
             </div>
 
             <div class="welcome-text">
                 <h2>Create Account</h2>
-                <p>Join Kairos State Bank for a secure financial future</p>
+                <p>Join Adriatic Trust for a secure financial future</p>
             </div>
 
             <form method="POST" action="{{ route('register') }}">

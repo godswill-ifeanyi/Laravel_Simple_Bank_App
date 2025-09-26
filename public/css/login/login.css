@@ -10,14 +10,10 @@
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            background: linear-gradient(135deg, #000103, #090202ff, #0a0700);
             background-size: 400% 400%;
             animation: gradientBG 15s ease infinite;
             padding: 20px;
-        }
-
-        .text-danger {
-            color: #ffffff;
         }
         
         @keyframes gradientBG {
@@ -34,7 +30,7 @@
         
         .card {
             width: 100%;
-            background: rgba(255, 255, 255, 0.15);
+            background: rgba(5, 3, 3, 0.15);
             backdrop-filter: blur(10px);
             border-radius: 20px;
             padding: 40px 35px;
@@ -188,7 +184,7 @@
         
         .forgot-password:hover {
             text-decoration: underline;
-            color: #fdbb2d;
+            color: #060504;
         }
         
         .btn-container {
@@ -207,7 +203,7 @@
         .login-btn {
             width: 100%;
             padding: 16px;
-            background: linear-gradient(135deg, #1a2a6c, #fdbb2d);
+            background: linear-gradient(135deg, #000a31, #070501);
             border: none;
             border-radius: 10px;
             color: #fff;
@@ -221,7 +217,7 @@
         .login-btn:hover {
             transform: translateY(-3px);
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
-            background: linear-gradient(135deg, #fdbb2d, #1a2a6c);
+            background: linear-gradient(135deg, #353433, #1a2a6c);
         }
         
         .signup-text {
@@ -240,7 +236,7 @@
         }
         
         .signup-text a {
-            color: #fdbb2d;
+            color: #050300;
             text-decoration: none;
             font-weight: 600;
             transition: all 0.3s;

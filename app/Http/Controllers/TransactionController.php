@@ -47,7 +47,7 @@ class TransactionController extends Controller
         ActivityLogger::log('Transaction Created', "Transaction #{$transaction->id} created by {$transaction->user->email}");
 
 
-        return back()->with('success', 'Transaction added successfully!');
+        return redirect('/admin')->with('success', 'Transaction added successfully!');
     }
 
     public function edit($id) {
